@@ -3,7 +3,7 @@
 module sync_edge_detector (
 	input wire clk,
 	input wire [3:0] async_in,
-	output wire [3:0] rise_pulso
+	output wire [3:0] rise_pulse
 );
 	
 	reg [3:0] sync_1;
@@ -16,6 +16,6 @@ module sync_edge_detector (
 		sync_anterior <= sync_2;
 	end
 	
-	assign rise_pulso = sync_2 & ~sync_anterior;
+	assign rise_pulse = sync_2 & ~sync_anterior;
 	
 endmodule
