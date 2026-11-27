@@ -6,9 +6,9 @@ module sync_edge_detector (
 	output wire [3:0] rise_pulse
 );
 	
-	reg [3:0] sync_1;
-	reg [3:0] sync_2;
-	reg [3:0] sync_anterior;
+	reg [3:0] sync_1 = 4'b0000;
+	reg [3:0] sync_2 = 4'b0000;
+	reg [3:0] sync_anterior = 4'b0000;
 	
 	always @(posedge clk) begin
 		sync_1 <= async_in;
