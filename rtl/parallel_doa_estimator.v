@@ -128,6 +128,8 @@ module parallel_doa_estimator (
             assign l3_idx[k] = (l2_err[k*2] <= l2_err[k*2+1]) ? l2_idx[2*k] : l2_idx[2*k+1];
         end
     endgenerate
+    assign l3_err[2] = l2_err[4];
+    assign l3_idx[2] = l2_idx[4];
     
     // Nivel 4
     assign l4_err[0] = (l3_err[0] <= l3_err[1]) ? l3_err[0] : l3_err[1];
